@@ -1,0 +1,20 @@
+# Render Blueprint for the Lendina API. The database is on Supabase and the website on Vercel.
+# In Render: New → Blueprint → pick this repository. Then fill in the secret values it asks for.
+services:
+  - type: web
+    name: lendina-api
+    runtime: docker
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        sync: false        # Supabase connection string (Session pooler, port 5432)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false        # e.g. https://lendina.vercel.app

@@ -1,3 +1,11 @@
-preview.html
 node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+preview.html
 .DS_Store

@@ -1,81 +1,85 @@
 # Lendina
 
-**Lending with care.** A loan management system for lending businesses: borrowers, loan products, applications, approvals, pay-outs, repayments, arrears, reports and an AI assistant, in one app.
+**Lending with care.** Loan management for lending businesses: borrowers, loan products, applications, approvals, pay-outs, repayments, arrears, reminders and reports.
 
 Lendina is named after Edina.
 
 ![Lendina dashboard](docs/screenshots/dashboard.png)
 
-## Status
-
-This repository holds the **working prototype**. It runs as a single page (`index.html`) inside Claude, which supplies the shared database, sign-in and the AI. The production version is planned on Next.js, FastAPI and PostgreSQL. See [docs/ai-architecture.md](docs/ai-architecture.md).
-
-## Features
-
-**Lending operations**
-- Borrowers with ID, employer, next of kin and notes
-- Loan products: flat or reducing-balance interest, rate per month, per year or per loan, weekly, fortnightly or monthly repayments, term and amount limits, upfront fee
-- Applications → approval → pay-out → repayments → closed or written off
-- Repayment schedules, payment allocation, late penalties after a grace period
-- Loan statements, payment reversals, quick search (Ctrl/⌘ K)
-
-**Dashboard**
-- Today's briefing (AI-written) with due today, expected this week, overdue, approvals and at-risk chips
-- Financial summary: disbursed, collected, interest earned, principal outstanding, overdue, available to lend, with a period filter and comparison to the previous period
-- Performance chart with Disbursements / Repayments / Interest income views, 3M / 6M / 12M / YTD ranges and hover detail
-- Needs your attention: overdue, approvals, upcoming and follow-up, each row opening its record
-- Portfolio health by days late (PAR30)
-
-**Arrears and reminders**
-- Late loans by days late, early warnings for borrowers likely to miss their next payment
-- Reminder templates; send through WhatsApp or copy for SMS; every reminder is logged
-
-**Reports**
-- Any period, including custom dates: income, cash flow, monthly breakdown, product performance, collections by method, largest balances, overdue report
-- Download as CSV (opens in Excel) and "Explain with AI"
-
-**AI (Claude)**
-- *Ask Lendina* chat that answers from the lender's records through fixed lookup tools, and never does its own arithmetic
-- Loan quotes and schedules calculated by Lendina's own engine
-- Borrower risk score (Low / Medium / High / New) from repayment history, with reasons; it supports the lender's decision, never makes it
-- Business insights and report explanations
-
-**Roles**
-- Admin (owner and editors), loan officer, cashier
-
-## Project structure
+## What's in this repository
 
 ```
-index.html               The whole app: HTML, CSS and JavaScript in one file
-dev/mock-runtime.js      Stand-in for Claude's runtime, for local preview
-dev/seed.json            Sample lender data (Kafue Credit, fictional)
-scripts/build-preview.mjs  Builds preview.html for local use
-docs/ai-architecture.md  Plan for the production AI platform
-docs/screenshots/        Screenshots of the current design
+apps/api      FastAPI + PostgreSQL backend (the loan engine, accounts, roles, reports)
+apps/web      Next.js website (what lenders and their staff use)
+prototype/    The original single-page prototype that ran inside Claude
+docs/         Deployment guide, AI plan, screenshots
 ```
 
-## Run it locally
+## Features (release 1: core lending)
+
+- **Many lenders, one system.** Each lending business signs up and sees only its own data.
+- **Staff and roles.** Admin (everything), Loan officer (borrowers, applications, reminders), Cashier (pay-outs, payments, reminders).
+- **Loan products.** Flat or reducing-balance interest; rate per month, per year or per loan; weekly, fortnightly or monthly repayments; amount and term limits; upfront fee.
+- **Loan lifecycle.** Application → approval or rejection → pay-out → repayments → closed or written off. Full repayment schedule, live quote while applying.
+- **Payments.** Applied to the oldest instalment first; late penalties after a grace period; payment reversal with an audit trail.
+- **Arrears.** Days late, PAR30, portfolio buckets, early warnings, and an explainable risk score for every borrower.
+- **Reminders.** Ready-to-send WhatsApp/SMS text built from your templates, with a history of who was reminded and when.
+- **Dashboard and reports.** Disbursed, collected, interest earned, outstanding, overdue and capital available, by period with comparison; performance chart; CSV export.
+- **Money done properly.** Every amount is stored as an exact decimal, never a floating-point number.
+
+AI features (Ask Lendina, AI briefings, collections help) come in release 2. See [docs/ai-architecture.md](docs/ai-architecture.md).
+
+## Run it on your computer
+
+### Option A: Docker (easiest)
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/), then in this folder:
 
 ```bash
-node scripts/build-preview.mjs   # writes preview.html
-npx serve .                       # or: python3 -m http.server
+docker compose up --build
 ```
 
-Open `http://localhost:3000/preview.html` (or port 8000 for Python). The preview uses an in-memory database seeded with the sample data and saved in your browser. Run `lendinaResetPreview()` in the browser console to start over. The AI features are hidden in the preview because they need Claude.
+Open http://localhost:3000. To load the sample lender (Kafue Credit), run once in another terminal:
 
-## How the numbers are calculated
+```bash
+docker compose exec api python -m app.seed
+```
 
-- **Flat interest:** interest = principal × rate × periods, spread evenly across instalments.
-- **Reducing balance:** standard amortised instalment; interest charged on the balance still owed.
-- **Payments** are applied to instalments in date order; anything beyond the schedule pays penalties.
-- **Penalty:** the set percentage of an instalment paid, or still unpaid, more than the grace period after its due date.
-- **Interest earned:** each payment is split between principal and interest in the same proportion as the instalment it pays.
-- **Available to lend:** lending capital − cash paid out (principal less fees) + repayments collected. Expenses are not yet recorded.
+Sign in with `demo@lendina.app` / `lendina-demo` (also `officer@lendina.app` and `cashier@lendina.app`, same password).
 
-## Design
+### Option B: without Docker
 
-Deep Navy `#14263D` for the sidebar, buttons, headings and key elements; White `#FFFFFF` for the background and cards; red only for late and overdue amounts. Type is Inter Tight for headings and figures, and Inter for text.
+You need Python 3.12, Node.js 20+ and PostgreSQL 16.
 
-## Roadmap
+```bash
+# 1. The API
+cd apps/api
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements-dev.txt
+copy .env.example .env            # macOS/Linux: cp .env.example .env  — then set DATABASE_URL
+alembic upgrade head
+python -m app.seed                # optional sample data
+uvicorn app.main:app --reload     # http://localhost:8000/docs
 
-See [docs/ai-architecture.md](docs/ai-architecture.md): rebuild on Next.js, FastAPI and PostgreSQL with multi-lender support, then a read-only AI release, then insights, collections and documents.
+# 2. The website (new terminal)
+cd apps/web
+npm install
+copy .env.example .env.local      # macOS/Linux: cp .env.example .env.local
+npm run dev                       # http://localhost:3000
+```
+
+### Tests
+
+```bash
+cd apps/api
+pytest                            # needs a database named lendina_test (see TEST_DATABASE_URL in tests)
+```
+
+## Put it online
+
+Database on **Supabase**, API on **Render** (or Railway), website on **Vercel**. Step by step: [docs/deployment.md](docs/deployment.md).
+
+## Tech
+
+Next.js 15 (App Router, server actions) · React 19 · TypeScript · FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL · bcrypt + JWT (stored in an httpOnly cookie).
