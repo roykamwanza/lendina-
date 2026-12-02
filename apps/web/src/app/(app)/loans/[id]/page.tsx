@@ -6,7 +6,7 @@ import { FREQ, RATE_PERIOD, day, money } from "@/lib/format";
 import { can, getSession } from "@/lib/session";
 
 export const metadata = { title: "Loan" };
-const ST: Record<string, [string, string]> = { paid: ["ok", "Paid"], part_paid: ["appr", "Part paid"], late: ["late", "Late"], due_today: ["appr", "Due today"], upcoming: ["done", "Upcoming"] };
+const ST: Record<string, [string, string]> = { paid: ["paid", "Paid"], part_paid: ["appr", "Part paid"], late: ["late", "Late"], due_today: ["appr", "Due today"], upcoming: ["done", "Upcoming"] };
 
 export default async function LoanPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

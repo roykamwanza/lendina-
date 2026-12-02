@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { compact, money, monthName } from "@/lib/format";
 
 type Row = { month: string; paid_out: number; loans: number; fees: number; collected: number; payments: number; principal: number; interest: number; penalty: number };
-const COLOR: Record<string, string> = { paid_out: "#ffffff", collected: "#9fb6d3", interest: "#d6e0ec" };
+const COLOR: Record<string, string> = { paid_out: "#2F5BEA", collected: "#2F5BEA", interest: "#7C3AED" };
 
 export function PerformanceChart({ rows, view, currency }: { rows: Row[]; view: "paid_out" | "collected" | "interest"; currency: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,11 +39,11 @@ export function PerformanceChart({ rows, view, currency }: { rows: Row[]; view: 
     <div className="fig" ref={ref} onPointerLeave={() => setHover(null)}>
       {W > 0 && (
         <svg role="img" aria-label="Monthly chart">
-          <text x={L - 8} y={12} textAnchor="end" fill="#9fb0c6" fontSize={11}>{currency}</text>
+          <text x={L - 8} y={12} textAnchor="end" fill="#94A3B8" fontSize={11}>{currency}</text>
           {ticks.map((v) => (
             <g key={v}>
-              <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={`rgb(255 255 255/${v ? 0.1 : 0.3})`} />
-              <text x={L - 8} y={y(v) + 4} textAnchor="end" fill="#9fb0c6">{compact(v)}</text>
+              <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v ? "#EEF1F6" : "#CBD5E1"} />
+              <text x={L - 8} y={y(v) + 4} textAnchor="end" fill="#94A3B8">{compact(v)}</text>
             </g>
           ))}
           {rows.map((row, i) => {
@@ -51,8 +51,8 @@ export function PerformanceChart({ rows, view, currency }: { rows: Row[]; view: 
             return (
               <g key={row.month}>
                 <rect x={cx - bw / 2} y={T + ih - h} width={bw} height={h} rx={4} fill={COLOR[view]} opacity={hover == null || hover === i ? 1 : 0.45} />
-                {labels && row[view] > 0 && <text x={cx} y={T + ih - h - 7} textAnchor="middle" fill="#fff" fontWeight={600} fontSize={11.5}>{compact(row[view])}</text>}
-                <text x={cx} y={H - 9} textAnchor="middle" fill={i === n - 1 ? "#fff" : "#9fb0c6"} fontWeight={i === n - 1 ? 600 : 500}>{gw < 34 && i % 2 ? "" : monthName(row.month)}</text>
+                {labels && row[view] > 0 && <text x={cx} y={T + ih - h - 7} textAnchor="middle" fill="#334155" fontWeight={600} fontSize={11.5}>{compact(row[view])}</text>}
+                <text x={cx} y={H - 9} textAnchor="middle" fill={i === n - 1 ? "#0F172A" : "#94A3B8"} fontWeight={i === n - 1 ? 600 : 500}>{gw < 34 && i % 2 ? "" : monthName(row.month)}</text>
                 <rect x={L + gw * i} y={T} width={gw} height={ih + B - 4} fill="transparent" style={{ cursor: "pointer" }}
                   onPointerEnter={() => setHover(i)} onPointerDown={() => setHover(i)} />
               </g>

@@ -11,7 +11,7 @@ export const metadata = { title: "Dashboard" };
 const PERIODS: [string, string][] = [["month", "This month"], ["last", "Last month"], ["3m", "Last 3 months"], ["ytd", "This year"], ["all", "All time"]];
 const VIEWS: [string, string][] = [["paid_out", "Disbursements"], ["collected", "Repayments"], ["interest", "Interest income"]];
 const RANGES: [string, string][] = [["3", "3M"], ["6", "6M"], ["12", "12M"], ["ytd", "YTD"]];
-const BUCKET_COLOR = ["#14263D", "#f0b4b4", "#e07a7a", "#c62f2f", "#7d1b1b"];
+const BUCKET_COLOR = ["#2F5BEA", "#FCA5A5", "#F87171", "#DC2626", "#7F1D1D"];
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;

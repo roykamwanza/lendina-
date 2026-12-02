@@ -4,7 +4,7 @@ export function AuthArt() {
   return (
     <section className="art">
       <div className="logo" style={{ padding: 0 }}>
-        <span className="mark" style={{ color: "#14263D" }}><Icon name="logo" /></span>
+        <span className="mark"><Icon name="logo" /></span>
         <div><b>Lendina</b><small>Lending with care</small></div>
       </div>
       <div>
@@ -17,7 +17,7 @@ export function AuthArt() {
           <li>Reports you can download for your accountant</li>
         </ul>
       </div>
-      <p className="sub" style={{ color: "#9fb0c6" }}>Named after Edina.</p>
+      <p className="sub" style={{ color: "#DCE5FF" }}>Named after Edina.</p>
     </section>
   );
 }

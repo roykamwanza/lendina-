@@ -4,8 +4,6 @@
 
 Lendina is named after Edina.
 
-![Lendina dashboard](docs/screenshots/dashboard.png)
-
 ## What's in this repository
 
 ```

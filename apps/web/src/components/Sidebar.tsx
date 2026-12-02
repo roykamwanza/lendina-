@@ -18,7 +18,7 @@ export function Sidebar({ org, user, role, late }: { org: string; user: string; 
   return (
     <aside className="side">
       <Link href="/dashboard" className="logo">
-        <span className="mark" style={{ color: "#14263D" }}><Icon name="logo" /></span>
+        <span className="mark"><Icon name="logo" /></span>
         <div><b>Lendina</b><small>{org}</small></div>
       </Link>
       <nav className="nav" aria-label="Main">

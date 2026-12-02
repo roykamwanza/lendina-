@@ -4,8 +4,6 @@
 
 Lendina is named after Edina.
 
-![Lendina dashboard](../docs/screenshots/dashboard.png)
-
 ## Status
 
 This folder holds the **original prototype**. The production app now lives in [`apps/`](../apps) (see the [main README](../README.md)). The prototype runs as a single page (`index.html`) inside Claude, which supplies the shared database, sign-in and the AI. The production version is planned on Next.js, FastAPI and PostgreSQL. See [docs/ai-architecture.md](../docs/ai-architecture.md).

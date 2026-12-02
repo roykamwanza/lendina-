@@ -23,7 +23,7 @@ export function Icon({ name, className = "" }: { name: string; className?: strin
   return <svg className={`i ${className}`} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: P[name] || "" }} />;
 }
 
-const AVC = ["#14263D", "#2b4466", "#3d5a80", "#1f3550", "#4a6688", "#33496b", "#5b7093", "#24405f"];
+const AVC = ["#2F5BEA", "#7C3AED", "#0D9488", "#D97706", "#DB2777", "#0284C7", "#4F46E5", "#059669"];
 
 export function Avatar({ name, large = false }: { name: string; large?: boolean }) {
   const parts = (name || "?").trim().split(/\s+/);
